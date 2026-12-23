@@ -49,10 +49,12 @@ input{width:100%;padding:13px;border-radius:10px;border:1px solid #22304f;backgr
 <p>UID diye order koro, 5-10 minute-e diamond peye jao</p>
 </div>
 <div class="trust"><div>⚡ 5-10 Min Delivery</div><div>🛡️ 100% Safe</div><div>⭐ Trusted</div></div>
+
 <div class="card">
 <h2>1. Diamond pack select koro</h2>
 <div class="grid" id="packs"></div>
 </div>
+
 <div class="card">
 <h2>2. Tomar UID dao</h2>
 <label>Free Fire UID</label>
@@ -61,6 +63,16 @@ input{width:100%;padding:13px;border-radius:10px;border:1px solid #22304f;backgr
 <button class="btn" onclick="order()">Order Koro →</button>
 <div class="pay"><div>🟣 bKash</div><div>🟠 Nagad</div><div>🔵 Rocket</div></div>
 </div>
+
+<div class="card" id="paycard" style="display:none">
+<h2>3. Payment koro</h2>
+<div class="steps" id="paysummary"></div>
+<div class="pay"><div>🟣 bKash<br>01911190130</div><div>🟠 Nagad<br>01911190130</div></div>
+<button class="btn" style="margin-top:12px" onclick="copyNum()">Number Copy Koro</button>
+<div class="steps" style="margin-top:10px">Send Money kore tarpor niche confirm koro 👇</div>
+<button class="btn" style="margin-top:10px;background:linear-gradient(90deg,#16a34a,#15803d)" onclick="confirmOrder()">Taka Pathaisi, Confirm Koro ✅</button>
+</div>
+
 <div class="card">
 <h2>How to Order</h2>
 <div class="steps">
@@ -70,7 +82,9 @@ input{width:100%;padding:13px;border-radius:10px;border:1px solid #22304f;backgr
 4️⃣ 5-10 minute-e diamond account-e peye jaba
 </div>
 </div>
+
 <div class="foot">Fast delivery • Trusted service • Support: Messenger</div>
+
 <script>
 var packs=[
 {d:"25 💎",p:25},{d:"50 💎",p:50},
@@ -91,12 +105,24 @@ function render(){
  });
  document.getElementById("total").textContent="৳"+packs[sel].p;
 }
+var lastUid="";
 function order(){
  var uid=document.getElementById("uid").value.trim();
  if(!uid){alert("Age UID dao");return;}
- var msg="Assalamu alaikum, ami "+packs[sel].d+" kinte chai (৳"+packs[sel].p+"). Amar UID: "+uid;
+ lastUid=uid;
+ document.getElementById("paysummary").innerHTML="Pack: <b>"+packs[sel].d+"</b><br>UID: <b>"+uid+"</b><br>Mot taka: <b>৳"+packs[sel].p+"</b> (Send Money)";
+ var c=document.getElementById("paycard");
+ c.style.display="block";
+ c.scrollIntoView({behavior:"smooth"});
+}
+function copyNum(){
+ if(navigator.clipboard){navigator.clipboard.writeText("01911190130");}
+ alert("Number copy hoise: 01911190130");
+}
+function confirmOrder(){
+ var msg="Assalamu alaikum, ami "+packs[sel].d+" kinlam (৳"+packs[sel].p+"), taka pathaisi. Amar UID: "+lastUid;
  window.open("https://www.facebook.com/share/1AdxKDTRYA/","_blank");
- alert(msg+"\\n\\nMessenger-e ei message ta pathai dao.");
+ alert(msg+"\n\nMessenger-e ei message ta pathai dao.");
 }
 render();
 </script>
